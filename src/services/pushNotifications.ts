@@ -11,9 +11,11 @@
  * - Check subscription status
  */
 
+import { driverClient } from '@/features/driver/api/driverClient';
 import { createLogger } from '@/lib/logger';
-import { apiClient } from '@/shared/api';
-import { tenantApiUrl } from '@/shared/api/apiClient';
+
+// Driver push subscriptions register against the logistics device endpoint.
+const DRIVER_PUSH_TOKEN_ENDPOINT = '/v10/devices/push-token';
 
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY;
 const logger = createLogger('PushNotifications');
@@ -107,7 +109,7 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
  * Subscribe to push notifications
  * Registers service worker and creates push subscription
  */
-export async function subscribeToPushNotifications(slug: string): Promise<{
+export async function subscribeToPushNotifications(): Promise<{
   success: boolean;
   subscription?: PushSubscription;
   error?: string;
@@ -155,16 +157,19 @@ export async function subscribeToPushNotifications(slug: string): Promise<{
       });
     }
 
-    // Send subscription to backend
-    // Note: apiClient uses axios interceptors that return response.data directly
-    // If the request fails (non-2xx), it throws an error which is caught below
-    await apiClient.post(tenantApiUrl(slug, 'push-notifications/subscribe'), {
-      endpoint: subscription.endpoint,
-      expirationTime: subscription.expirationTime,
-      keys: {
-        p256dh: btoa(String.fromCharCode(...new Uint8Array(subscription.getKey('p256dh')!))),
-        auth: btoa(String.fromCharCode(...new Uint8Array(subscription.getKey('auth')!))),
-      },
+    // Send subscription to the logistics device endpoint via the driver client.
+    // Mirrors the canonical `useRegisterPushToken` payload shape
+    // (`{ token: JSON.stringify(subscription), platform }`).
+    await driverClient.post(DRIVER_PUSH_TOKEN_ENDPOINT, {
+      token: JSON.stringify({
+        endpoint: subscription.endpoint,
+        expirationTime: subscription.expirationTime,
+        keys: {
+          p256dh: btoa(String.fromCharCode(...new Uint8Array(subscription.getKey('p256dh')!))),
+          auth: btoa(String.fromCharCode(...new Uint8Array(subscription.getKey('auth')!))),
+        },
+      }),
+      platform: 'web',
     });
 
     // If we reach here, the request was successful (no exception thrown)
@@ -182,7 +187,7 @@ export async function subscribeToPushNotifications(slug: string): Promise<{
 /**
  * Unsubscribe from push notifications
  */
-export async function unsubscribeFromPushNotifications(slug: string): Promise<{
+export async function unsubscribeFromPushNotifications(): Promise<{
   success: boolean;
   error?: string;
 }> {
@@ -205,12 +210,11 @@ export async function unsubscribeFromPushNotifications(slug: string): Promise<{
     const unsubscribed = await subscription.unsubscribe();
 
     if (unsubscribed) {
-      // Remove subscription from backend
-      // Use axios config object format for DELETE with body (more reliable)
+      // Remove subscription from the logistics device endpoint.
+      // TODO(confirm endpoint): the exact `/v10` push-token removal route is not
+      // yet finalized; the call shape is preserved via the driver client.
       try {
-        await apiClient({
-          method: 'delete',
-          url: tenantApiUrl(slug, 'push-notifications/unsubscribe'),
+        await driverClient.delete(DRIVER_PUSH_TOKEN_ENDPOINT, {
           data: { endpoint: subscription.endpoint },
         });
       } catch (backendError) {

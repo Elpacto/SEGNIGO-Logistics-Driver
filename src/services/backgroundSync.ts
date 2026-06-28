@@ -5,8 +5,8 @@
  * Uses the Background Sync API to automatically sync changes when connection is restored.
  */
 
+import { driverClient } from '@/features/driver/api/driverClient';
 import { createLogger } from '@/lib/logger';
-import { apiClient } from '@/shared/api';
 import { asLooseError } from '@/shared/utils/error-utils';
 
 import { syncQueue, SyncQueueItem } from './syncQueue';
@@ -182,8 +182,10 @@ async function syncBatch(items: SyncQueueItem[]): Promise<{
         retryCount: item.retryCount,
       }));
 
-      // Send to backend
-      const response = await apiClient.post<{
+      // Send to backend via the driver's own client (baseURL `/api`).
+      // TODO(confirm endpoint): the exact `/v10` offline-sync batch route is not
+      // yet finalized on the logistics backend; the call shape is preserved.
+      const response = await driverClient.post<{
         results: Array<{
           id: string;
           success: boolean;
@@ -196,7 +198,7 @@ async function syncBatch(items: SyncQueueItem[]): Promise<{
         failureCount: number;
         conflictCount: number;
         processedAt: number;
-      }>('/sync/batch', { changes });
+      }>('/v10/sync/batch', { changes });
 
       totalSuccessCount += response.data.successCount;
       totalFailureCount += response.data.failureCount;
