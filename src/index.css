@@ -1,0 +1,745 @@
+@import 'tailwindcss';
+
+/* Tailwind CSS 4 Theme Configuration - Using HSL for exact color matching */
+@theme {
+  /* Motion-safe transparent color for Framer Motion animations
+     Tailwind v4 uses oklab() for 'transparent' which Framer Motion can't animate.
+     Use rgba(0,0,0,0) as a compatible alternative for animated elements. */
+  --color-transparent: rgb(0 0 0 / 0%);
+
+  /* Light mode colors - converted from HSL to maintain exact visual appearance */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(0 0% 3.9%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(0 0% 3.9%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(0 0% 3.9%);
+  --color-primary: hsl(234 95% 55%);
+  --color-primary-foreground: hsl(210 20% 98%);
+  --color-secondary: hsl(220 14.3% 95.9%);
+  --color-secondary-foreground: hsl(220.9 39.3% 11%);
+  --color-muted: hsl(220 14.3% 95.9%);
+  --color-muted-foreground: hsl(220 8.9% 46.1%);
+  --color-accent: hsl(220 14.3% 95.9%);
+  --color-accent-foreground: hsl(220.9 39.3% 11%);
+  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive-foreground: hsl(210 20% 98%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(234 95% 55%);
+
+  /* Sidebar colors - Light mode: subtle muted background for inset effect */
+  --color-sidebar: hsl(220 14% 96%);
+  --color-sidebar-foreground: hsl(0 0% 3.9%);
+  --color-sidebar-primary: hsl(234 95% 55%);
+  --color-sidebar-primary-foreground: hsl(210 20% 98%);
+  --color-sidebar-accent: hsl(220 14% 93%);
+  --color-sidebar-accent-foreground: hsl(220.9 39.3% 11%);
+  --color-sidebar-border: hsl(220 13% 91%);
+  --color-sidebar-ring: hsl(234 95% 55%);
+
+  /* Brand colors - Segnigo specific */
+  --color-segnigo-blue: hsl(234 95% 55%);
+  --color-segnigo-green: hsl(142 76% 36%);
+  --color-segnigo-green-light: hsl(142 70% 45%);
+  --color-segnigo-gray-light: hsl(220 14% 96%);
+
+  /* Warm CTA accent for marketing surfaces (DPN landing).
+     Pairs with brand-blue primary for high-contrast conversion buttons. */
+  --color-accent-warm: hsl(24 95% 53%);
+  --color-accent-warm-foreground: hsl(0 0% 100%);
+  --color-accent-warm-hover: hsl(24 95% 48%);
+
+  /* Marketing surface tokens (Stripe-clean landing) */
+  --color-surface-elevated: hsl(0 0% 100%);
+  --color-surface-muted: hsl(220 14% 96%);
+  --color-surface-subtle: hsl(210 20% 98%);
+  --color-border-subtle: hsl(220 13% 91%);
+  --color-ink: hsl(221 39% 11%);
+  --color-ink-muted: hsl(220 9% 46%);
+
+  /* Marketing hero tokens — dark brand surface used by public pages (Pricing,
+     Contact, landing CTA). These are brand-locked: they should NOT swap under
+     dark mode since the hero is intentionally dark in both modes. Centralised
+     here so the raw `gray-900`/`blue-900`/`blue-400` literals don't sprawl. */
+  --color-hero-surface: hsl(222 47% 11%); /* was: gray-900 */
+  --color-hero-accent: hsl(217 91% 24%); /* was: blue-900 */
+  --color-hero-depth: hsl(0 0% 0%); /* was: black */
+  --color-hero-glow-low: hsl(213 94% 68%); /* was: blue-400 */
+  --color-hero-glow-mid: hsl(224 76% 38%); /* was: blue-800 */
+  --color-hero-foreground: hsl(0 0% 100%);
+  --color-hero-foreground-muted: hsl(216 12% 84%); /* was: gray-300 */
+
+  /* Status colors - Semantic design tokens */
+  --color-status-positive: hsl(142 76% 36%);
+  --color-status-positive-foreground: hsl(0 0% 100%);
+  --color-status-warning: hsl(38 92% 50%);
+  --color-status-warning-foreground: hsl(0 0% 0%);
+  --color-status-negative: hsl(0 84.2% 60.2%);
+  --color-status-negative-foreground: hsl(0 0% 100%);
+  --color-status-info: hsl(199 89% 48%);
+  --color-status-info-foreground: hsl(0 0% 100%);
+  --color-status-neutral: hsl(220 13% 91%);
+  --color-status-neutral-foreground: hsl(220 9% 46%);
+
+  /* Semantic status colors (shadcn/ui convention — top-level) */
+  --color-success: hsl(142 71% 38%);
+  --color-success-foreground: hsl(142 70% 96%);
+  --color-warning: hsl(35 92% 50%);
+  --color-warning-foreground: hsl(35 100% 97%);
+  --color-info: hsl(217 91% 55%);
+  --color-info-foreground: hsl(217 100% 97%);
+
+  /* Chart colors */
+  --color-chart-1: hsl(234 95% 55%);
+  --color-chart-2: hsl(142 76% 36%);
+  --color-chart-3: hsl(220 13% 70%);
+  --color-chart-4: hsl(271 81% 56%);
+  --color-chart-5: hsl(0 84% 60%);
+
+  /* Interactive state colors */
+  --color-interactive-hover: hsl(234 95% 50%);
+  --color-interactive-active: hsl(234 95% 45%);
+  --color-interactive-disabled: hsl(220 9% 46%);
+
+  /* Focus ring colors */
+  --color-focus-ring: hsl(234 95% 55%);
+
+  /* Tailwind default color palettes - required for components using gray-*, blue-* classes */
+  --color-gray-50: hsl(210 20% 98%);
+  --color-gray-100: hsl(220 14% 96%);
+  --color-gray-200: hsl(220 13% 91%);
+  --color-gray-300: hsl(216 12% 84%);
+  --color-gray-400: hsl(218 11% 65%);
+  --color-gray-500: hsl(220 9% 46%);
+  --color-gray-600: hsl(215 14% 34%);
+  --color-gray-700: hsl(217 19% 27%);
+  --color-gray-800: hsl(215 28% 17%);
+  --color-gray-900: hsl(221 39% 11%);
+  --color-blue-50: hsl(214 100% 97%);
+  --color-blue-100: hsl(214 95% 93%);
+  --color-blue-200: hsl(213 97% 87%);
+  --color-blue-300: hsl(212 96% 78%);
+  --color-blue-400: hsl(213 94% 68%);
+  --color-blue-500: hsl(217 91% 60%);
+  --color-blue-600: hsl(221 83% 53%);
+  --color-blue-700: hsl(224 76% 48%);
+  --color-blue-800: hsl(226 71% 40%);
+  --color-blue-900: hsl(224 64% 33%);
+
+  /* Border radius */
+  --radius: 0.5rem;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, sfmono-regular, monospace;
+
+  /* Sidebar dimensions - Matches TypeScript constants in sidebar.tsx */
+  --sidebar-width: 16rem; /* 256px - matches SIDEBAR_WIDTH constant */
+  --sidebar-width-collapsed: 3rem; /* 48px - matches collapsed state */
+  --sidebar-width-icon: 3rem; /* 48px - matches SIDEBAR_WIDTH_ICON constant */
+  --sidebar-transition-duration: 300ms;
+}
+
+/* Legacy CSS Variables for backward compatibility */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 234 95% 55%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 234 95% 55%;
+
+    /* Chart accent colors */
+    --chart-success: 142 76% 36%;
+
+    /* Reports & Analytics — chart palette (consumed by features/reports/lib/chart.ts).
+       These are FULL color values (recharts reads `var(--chart-N)` directly), unlike
+       the legacy HSL tokens above which are just `H S% L%` and need an `hsl()` wrap. */
+    --chart-1: hsl(234 95% 55%);
+    --chart-2: hsl(199 89% 48%);
+    --chart-3: hsl(142 76% 36%);
+    --chart-4: hsl(38 92% 50%);
+    --chart-5: hsl(280 65% 60%);
+    --success: hsl(142 76% 36%);
+    --success-foreground: hsl(0 0% 100%);
+    --warning: hsl(38 92% 50%);
+    --warning-foreground: hsl(0 0% 9%);
+
+    /* Sidebar HSL variables - Light mode uses muted gray */
+    --sidebar-bg: 220 14% 96%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-accent: 220 14% 93%;
+    --sidebar-accent-foreground: 220.9 39.3% 11%;
+    --sidebar-foreground: 0 0% 3.9%;
+    --sidebar-ring: 234 95% 55%;
+    --sidebar-active: 234 95% 55%;
+  }
+
+  .dark {
+    /* Legacy HSL variables for backward compatibility */
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 234 95% 60%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 234 95% 60%;
+
+    /* Chart accent colors */
+    --chart-success: 142 76% 42%;
+
+    /* Reports & Analytics — dark-mode chart palette */
+    --chart-1: hsl(234 95% 70%);
+    --chart-2: hsl(199 89% 60%);
+    --chart-3: hsl(142 70% 50%);
+    --chart-4: hsl(38 92% 60%);
+    --chart-5: hsl(280 70% 70%);
+    --success: hsl(142 70% 45%);
+    --success-foreground: hsl(0 0% 100%);
+    --warning: hsl(38 92% 55%);
+    --warning-foreground: hsl(0 0% 9%);
+
+    /* Dark mode sidebar legacy */
+    --sidebar-bg: 240 10% 8%;
+    --sidebar-border: 240 10% 12%;
+    --sidebar-accent: 240 9% 14%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-ring: 234 95% 60%;
+    --sidebar-active: 234 95% 60%;
+
+    /* Tailwind CSS 4 dark mode colors - MUST USE HSL TO MATCH ORIGINAL DESIGN */
+    --color-background: hsl(0 0% 3.9%);
+    --color-foreground: hsl(0 0% 98%);
+    --color-card: hsl(0 0% 3.9%);
+    --color-card-foreground: hsl(0 0% 98%);
+    --color-popover: hsl(0 0% 3.9%);
+    --color-popover-foreground: hsl(0 0% 98%);
+    --color-primary: hsl(234 95% 60%);
+    --color-primary-foreground: hsl(210 20% 98%);
+    --color-secondary: hsl(215 27.9% 16.9%);
+    --color-secondary-foreground: hsl(210 20% 98%);
+    --color-muted: hsl(215 27.9% 16.9%);
+    --color-muted-foreground: hsl(217.9 10.6% 64.9%);
+    --color-accent: hsl(215 27.9% 16.9%);
+    --color-accent-foreground: hsl(210 20% 98%);
+    --color-destructive: hsl(0 62.8% 30.6%);
+    --color-destructive-foreground: hsl(210 20% 98%);
+    --color-border: hsl(215 27.9% 16.9%);
+    --color-input: hsl(215 27.9% 16.9%);
+    --color-ring: hsl(234 95% 60%);
+
+    /* Dark mode sidebar colors for Tailwind CSS 4 utilities */
+    --color-sidebar: hsl(240 10% 8%);
+    --color-sidebar-foreground: hsl(0 0% 98%);
+    --color-sidebar-primary: hsl(234 95% 60%);
+    --color-sidebar-primary-foreground: hsl(210 20% 98%);
+    --color-sidebar-accent: hsl(240 9% 14%);
+    --color-sidebar-accent-foreground: hsl(0 0% 98%);
+    --color-sidebar-border: hsl(240 10% 12%);
+    --color-sidebar-ring: hsl(234 95% 60%);
+
+    /* Dark mode status colors */
+    --color-status-positive: hsl(142 70% 45%);
+    --color-status-positive-foreground: hsl(0 0% 100%);
+    --color-status-warning: hsl(38 92% 60%);
+    --color-status-warning-foreground: hsl(0 0% 0%);
+    --color-status-negative: hsl(0 84.2% 65%);
+    --color-status-negative-foreground: hsl(0 0% 100%);
+    --color-status-info: hsl(199 89% 60%);
+    --color-status-info-foreground: hsl(0 0% 100%);
+    --color-status-neutral: hsl(215 27.9% 16.9%);
+    --color-status-neutral-foreground: hsl(217.9 10.6% 64.9%);
+
+    /* Dark mode interactive state colors */
+    --color-interactive-hover: hsl(234 95% 65%);
+    --color-interactive-active: hsl(234 95% 70%);
+    --color-interactive-disabled: hsl(217.9 10.6% 64.9%);
+
+    /* Dark mode focus ring */
+    --color-focus-ring: hsl(234 95% 60%);
+
+    /* Dark mode semantic status colors */
+    --color-success: hsl(142 60% 45%);
+    --color-success-foreground: hsl(142 70% 96%);
+    --color-warning: hsl(35 92% 55%);
+    --color-warning-foreground: hsl(35 100% 97%);
+    --color-info: hsl(217 91% 60%);
+    --color-info-foreground: hsl(217 100% 97%);
+
+    /* Dark mode chart colors */
+    --color-chart-1: hsl(234 95% 65%);
+    --color-chart-2: hsl(142 70% 45%);
+    --color-chart-3: hsl(220 13% 55%);
+    --color-chart-4: hsl(271 81% 62%);
+    --color-chart-5: hsl(0 84% 65%);
+
+    /* Dark mode brand + marketing surface tokens */
+    --color-segnigo-green: hsl(142 70% 45%);
+    --color-segnigo-green-light: hsl(142 70% 55%);
+    --color-segnigo-gray-light: hsl(215 27.9% 12%);
+    --color-accent-warm: hsl(24 95% 58%);
+    --color-accent-warm-foreground: hsl(0 0% 100%);
+    --color-accent-warm-hover: hsl(24 95% 62%);
+    --color-surface-elevated: hsl(0 0% 3.9%);
+    --color-surface-muted: hsl(215 27.9% 12%);
+    --color-surface-subtle: hsl(215 27.9% 10%);
+    --color-border-subtle: hsl(215 27.9% 18%);
+    --color-ink: hsl(0 0% 98%);
+    --color-ink-muted: hsl(217.9 10.6% 64.9%);
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+    min-height: 100svh;
+    width: 100%;
+  }
+
+  /* Inset variant: body takes sidebar background, content appears elevated */
+  body:has([data-variant='inset']) {
+    background-color: var(--color-sidebar);
+  }
+
+  /* Enhanced dark mode transitions */
+  .theme-transition {
+    transition:
+      background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      fill 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      stroke 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark mode specific enhancements */
+  .dark .sidebar-active-item {
+    background-color: rgb(35 83 245 / 20%) !important;
+    border-left: 2px solid var(--color-primary);
+  }
+
+  .dark .sidebar-active-item::before {
+    box-shadow:
+      0 0 12px rgb(35 83 245 / 60%),
+      0 0 24px rgb(35 83 245 / 30%);
+  }
+
+  .dark [data-sidebar='menu-button']:hover:not(.sidebar-active-item) {
+    background-color: rgb(35 83 245 / 10%) !important;
+  }
+
+  /* ========================================
+   * SIDEBAR MODERNIZATION STYLES
+   * ======================================== */
+
+  /* Active menu item pulse animation */
+  @keyframes sidebar-pulse {
+    0%,
+    100% {
+      opacity: 0.6;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* Enhanced active state with role-specific accent */
+  .sidebar-active-item {
+    position: relative;
+  }
+
+  .sidebar-active-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 80%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--role-accent, hsl(var(--color-primary))) 20%,
+      var(--role-accent, hsl(var(--color-primary))) 80%,
+      transparent
+    );
+    border-radius: 0 4px 4px 0;
+    animation: sidebar-pulse 2s ease-in-out infinite;
+  }
+
+  /* Accessibility: Respect user's motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .stagger-item {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .sidebar-active-item::before {
+      animation: none !important;
+    }
+
+    [data-sidebar='menu-button'] {
+      transition: background-color 0.15s ease !important;
+    }
+  }
+
+  /* Performance: Add will-change hint for better animation */
+  .stagger-item {
+    will-change: transform, opacity;
+  }
+
+  [data-sidebar='menu-button']:hover {
+    will-change: transform, background-color;
+  }
+
+  /* Custom scrollbars for all themes */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-muted);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+
+  /* Dark mode scrollbar customization (inherits from base) */
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(215 27.9% 20%);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+
+/* Enhanced sidebar active item styling */
+.sidebar-active-item {
+  position: relative;
+  background-color: rgb(35 83 245 / 15%) !important;
+  color: var(--color-foreground) !important;
+  font-weight: 500;
+  transform: translateX(2px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-active-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(180deg, #2353f5 0%, #4f7bff 100%);
+  border-radius: 0 2px 2px 0;
+  box-shadow:
+    0 0 12px rgb(35 83 245 / 80%),
+    0 0 24px rgb(35 83 245 / 40%);
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+.sidebar-active-item svg {
+  color: #2353f5 !important;
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 4px rgb(35 83 245 / 60%));
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow:
+      0 0 12px rgb(35 83 245 / 80%),
+      0 0 24px rgb(35 83 245 / 40%);
+  }
+
+  100% {
+    box-shadow:
+      0 0 16px rgb(35 83 245 / 100%),
+      0 0 32px rgb(35 83 245 / 60%);
+  }
+}
+
+/* Hover states for interactive elements */
+[data-sidebar='menu-button']:hover:not(.sidebar-active-item) {
+  background-color: rgb(35 83 245 / 8%) !important;
+  transition: background-color 0.2s ease;
+}
+
+/* Glassmorphism effects */
+.shadow-glass {
+  box-shadow:
+    0 1px 2px 0 rgb(0 0 0 / 5%),
+    inset 0 1px 0 0 rgb(255 255 255 / 10%);
+  backdrop-filter: blur(8px);
+}
+
+.shadow-soft {
+  box-shadow: 0 2px 8px 0 rgb(0 0 0 / 8%);
+}
+
+/* Loading skeleton shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+
+  /* Using sRGB color-mix to avoid oklch compatibility issues with animation libraries */
+  background: linear-gradient(
+    90deg,
+    var(--color-muted) 0%,
+    color-mix(in srgb, var(--color-muted-foreground) 10%, transparent) 50%,
+    var(--color-muted) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+a,
+input,
+select,
+textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Button state animations */
+@keyframes button-success {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes button-error {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes button-icon-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-button-success {
+  animation: button-success 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-button-error {
+  animation: button-error 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-button-icon-appear {
+  animation: button-icon-appear 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dashboard card enhancements */
+.dashboard-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 10%),
+    0 2px 4px -2px rgb(0 0 0 / 10%);
+}
+
+/* Elevation shadows for Tailwind CSS 4 compatibility */
+.shadow-elevation-1 {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+
+.shadow-elevation-2 {
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 10%),
+    0 2px 4px -2px rgb(0 0 0 / 10%);
+}
+
+.shadow-elevation-3 {
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 10%),
+    0 4px 6px -4px rgb(0 0 0 / 10%);
+}
+
+/* Print styles - Force light theme, hide sidebar, optimize layout */
+@media print {
+  /* Force light theme colors for printing (save toner, improve readability) */
+  html,
+  html.dark {
+    --color-background: hsl(0 0% 100%) !important;
+    --color-foreground: hsl(0 0% 3.9%) !important;
+    --color-card: hsl(0 0% 100%) !important;
+    --color-card-foreground: hsl(0 0% 3.9%) !important;
+    --color-popover: hsl(0 0% 100%) !important;
+    --color-popover-foreground: hsl(0 0% 3.9%) !important;
+    --color-border: hsl(220 13% 91%) !important;
+    --color-muted: hsl(220 14.3% 95.9%) !important;
+    --color-muted-foreground: hsl(220 8.9% 46.1%) !important;
+  }
+
+  /* Hide sidebar completely */
+  [data-sidebar='sidebar'],
+  .group\/sidebar-wrapper [data-sidebar='sidebar'],
+  nav[data-sidebar='sidebar'] {
+    display: none !important;
+  }
+
+  /* Hide sidebar triggers and rails */
+  [data-sidebar='trigger'],
+  [data-sidebar='rail'] {
+    display: none !important;
+  }
+
+  /* Remove sidebar gap/spacing in print */
+  .peer.hidden.md\:block {
+    display: none !important;
+  }
+
+  /* Expand main content to full width */
+  main,
+  [data-sidebar='inset'] {
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * Editorial fintech theme — scoped to the Affiliate dashboard via
+ * `<div data-theme="editorial">`. Tokens here are intentionally NOT in the
+ * global @theme block; they only resolve under the wrapper, so the rest of
+ * the app keeps its existing palette.
+ * -------------------------------------------------------------------------- */
+[data-theme='editorial'] {
+  --paper: oklch(98% 0.012 85);
+  --ink: oklch(18% 0.01 60);
+  --ink-muted: oklch(55% 0.01 60);
+  --paper-border: oklch(92% 0.01 80);
+  --paper-card: oklch(100% 0 0);
+  --coral: oklch(72% 0.17 32);
+  --sky: oklch(78% 0.1 230);
+  --lime: oklch(86% 0.18 130);
+  --coral-tint: oklch(95% 0.05 32);
+  --sky-tint: oklch(95% 0.04 230);
+  --lime-tint: oklch(95% 0.08 130);
+}
+
+[data-theme='editorial'] .font-display {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-feature-settings:
+    'kern' 1,
+    'liga' 1;
+  letter-spacing: -0.01em;
+}
+
+[data-theme='editorial'] .num {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+[data-theme='editorial'] .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
