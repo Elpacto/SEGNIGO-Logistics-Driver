@@ -9,11 +9,15 @@ Source = `segnigo elpacto inventory/`.
   `services/syncQueue` (+ deps `clsx`, `tailwind-merge`, `@radix-ui/react-switch`).
 - ✅ **Copied with TODO stubs** — `services/backgroundSync` + `services/pushNotifications` use a
   `src/shared/api` stub that THROWS until rewired (so offline-sync/push can't silently misbehave).
+- ✅ **Tailwind v4 + theme** — `@tailwindcss/vite` + vendored Hub `src/index.css` (satisfies the
+  `@reference`/`@apply` in `design/tokens.css`). Build emits the CSS bundle.
+- ✅ **React Query provider** — `QueryClientProvider` in `main.tsx`.
 - ⏳ **Remaining** (needs the app running vs a live logistics API to validate):
-  1. Wire `src/routes/_driver` into a router + add React Query + (driver) auth providers in `main.tsx`.
-  2. Add Tailwind + the driver `design/tokens.css`.
-  3. Add `vite-plugin-pwa` + manifest (offline service worker).
-  4. **Rewire** the 2 stubbed services to `@/features/driver/api/driverClient` (`/api/v10`); the push
+  1. Wire `src/routes/_driver` into the router (restructure the `_driver` layout to be the app root;
+     add `@tanstack/router-plugin` or code-based routing) + the driver auth context provider, and
+     render the real screens from `App.tsx`.
+  2. Add `vite-plugin-pwa` + manifest (offline service worker the sync queue depends on).
+  3. **Rewire** the 2 stubbed services to `@/features/driver/api/driverClient` (`/api/v10`); the push
      subscribe endpoint must move from the Hub tenant URL to a logistics endpoint.
 
 ## Scope to move (53 files)
