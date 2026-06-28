@@ -1,8 +1,20 @@
 # Driver PWA — extraction recipe (Phase 5)
 
-Grounded in a real dependency scan of the Hub's driver code (2026-06-28). This shell
-already builds (`npm run build`); the steps below move the actual driver code in.
+Grounded in a real dependency scan of the Hub's driver code (2026-06-28).
 Source = `segnigo elpacto inventory/`.
+
+## Progress
+- ✅ **Code moved** — `src/features/driver` (43 files) copied; **typecheck 0, build green**.
+- ✅ **Vendored** — `lib/utils`, `lib/logger`, `components/ui/switch`, `shared/utils/error-utils`,
+  `services/syncQueue` (+ deps `clsx`, `tailwind-merge`, `@radix-ui/react-switch`).
+- ✅ **Copied with TODO stubs** — `services/backgroundSync` + `services/pushNotifications` use a
+  `src/shared/api` stub that THROWS until rewired (so offline-sync/push can't silently misbehave).
+- ⏳ **Remaining** (needs the app running vs a live logistics API to validate):
+  1. Wire `src/routes/_driver` into a router + add React Query + (driver) auth providers in `main.tsx`.
+  2. Add Tailwind + the driver `design/tokens.css`.
+  3. Add `vite-plugin-pwa` + manifest (offline service worker).
+  4. **Rewire** the 2 stubbed services to `@/features/driver/api/driverClient` (`/api/v10`); the push
+     subscribe endpoint must move from the Hub tenant URL to a logistics endpoint.
 
 ## Scope to move (53 files)
 - `src/features/driver/**` — 43 files (screens, api/driverClient, context, hooks, lib, offline, components, design)
