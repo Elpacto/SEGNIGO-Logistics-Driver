@@ -1,0 +1,48 @@
+/**
+ * Driver PWA — Field Utility design tokens (ui-ux-pro-max logistics palette).
+ * Maps to hub CSS variables; no raw hex in components.
+ *
+ * This file is imported as a standalone module (DriverAppLayout.tsx), so Tailwind v4
+ * processes it in isolation. `@reference` pulls in the app theme from index.css so
+ * `@apply` can resolve custom utilities (bg-background, text-foreground, status-*)
+ * WITHOUT duplicating any CSS into the output. Required by Tailwind v4 — see
+ * https://tailwindcss.com/docs/functions-and-directives#reference-directive
+ */
+@reference '../../../index.css';
+
+@layer components {
+  .driver-shell {
+    @apply bg-background text-foreground min-h-dvh;
+  }
+
+  .driver-stat-strip {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .driver-cod-badge {
+    @apply bg-status-warning/10 text-status-warning tabular-nums font-semibold;
+  }
+
+  .driver-fab {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80;
+    @apply flex size-14 items-center justify-center rounded-full shadow-lg transition-transform active:scale-95;
+  }
+
+  .driver-cta {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80;
+    @apply disabled:bg-muted disabled:text-muted-foreground;
+    @apply flex h-14 min-h-[44px] w-full items-center justify-center rounded-md text-base font-semibold transition-colors;
+  }
+
+  .driver-nav-item {
+    @apply flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .driver-fab,
+    .driver-cta,
+    .driver-nav-item {
+      transition: none;
+    }
+  }
+}
