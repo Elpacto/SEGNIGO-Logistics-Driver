@@ -13,8 +13,11 @@ export default defineConfig({
   server: {
     port: 5183,
     proxy: {
-      // Driver talks to the logistics service, not the Hub.
+      // The driver talks ONLY to the logistics service (never the Hub).
+      // Two path families: /api/v10/* (driver parcel/cash/device API) and
+      // /api/logistics/* (OTP login). Both proxy to the logistics backend.
       '/api/v10': { target: 'http://localhost:3001', changeOrigin: true },
+      '/api/logistics': { target: 'http://localhost:3001', changeOrigin: true },
     },
   },
 });
